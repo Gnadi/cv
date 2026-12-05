@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           # Next 16 requires Node 20.9+
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci
