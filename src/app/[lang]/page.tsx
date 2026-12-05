@@ -25,25 +25,25 @@ export default async function Page({
   return (
     // Extra bottom padding below xl: that is where the floating command-menu
     // button sits, and on a phone it lands on top of the last project card.
-    <main className="container relative mx-auto scroll-my-12 overflow-auto p-4 pb-28 md:p-16 md:pb-28 xl:pb-16 print:p-0">
+    <main className="relative container mx-auto scroll-my-12 overflow-auto p-4 pb-28 md:p-16 md:pb-28 xl:pb-16 print:p-0">
       <section className="mx-auto w-full max-w-2xl space-y-8 print:space-y-1.5">
         <div className="flex items-center justify-between">
-          <div className="flex-1 space-y-1.5">
+          <div className="flex flex-1 flex-col gap-y-1.5">
             <h1 className="text-xl font-bold print:text-[15px]">
               {RESUME_DATA.name}
             </h1>
             {/* The positioning, not the name, is what has to land first — so it
                 gets its own weight instead of sharing the muted intro block. */}
-            <p className="text-base font-semibold leading-tight text-foreground print:text-[12px]">
+            <p className="text-base leading-tight font-semibold text-foreground print:text-[12px]">
               {t(RESUME_DATA.headline.role)}
             </p>
-            <p className="mr-5 max-w-md text-pretty font-mono text-sm text-muted-foreground print:text-[10px] print:leading-snug">
+            <p className="mr-5 max-w-md font-mono text-sm text-pretty text-muted-foreground print:text-[10px] print:leading-snug">
               {t(RESUME_DATA.headline.tagline)}
             </p>
-            <p className="mr-5 max-w-md text-pretty font-mono text-xs text-muted-foreground print:text-[9px] print:leading-snug">
+            <p className="mr-5 max-w-md font-mono text-xs text-pretty text-muted-foreground print:text-[9px] print:leading-snug">
               {t(RESUME_DATA.headline.credentials)}
             </p>
-            <p className="max-w-md items-center text-pretty font-mono text-xs text-muted-foreground">
+            <p className="max-w-md items-center font-mono text-xs text-pretty text-muted-foreground">
               <a
                 className="inline-flex gap-x-1.5 align-baseline leading-none hover:underline"
                 href={RESUME_DATA.locationLink}
@@ -110,7 +110,7 @@ export default async function Page({
           {/* Split into real paragraphs rather than a pre-line block: the blank
               line a "\n\n" renders costs a full line of paper, and German runs
               longer than English to begin with. */}
-          <div className="space-y-2 text-pretty font-mono text-sm text-muted-foreground print:space-y-1 print:text-[9px] print:leading-tight">
+          <div className="space-y-2 font-mono text-sm text-pretty text-muted-foreground print:space-y-1 print:text-[9px] print:leading-tight">
             {t(RESUME_DATA.summary)
               .split("\n\n")
               .map((paragraph) => (
@@ -129,7 +129,7 @@ export default async function Page({
               <Card key={`${work.company}-${work.start}`}>
                 <CardHeader>
                   <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
+                    <h3 className="inline-flex items-center justify-center gap-x-1 leading-none font-semibold">
                       <a
                         className="text-base hover:underline print:text-[11px]"
                         href={work.link}
@@ -151,7 +151,7 @@ export default async function Page({
                         ))}
                       </span>
                     </h3>
-                    <div className="text-sm tabular-nums text-muted-foreground print:text-[10px]">
+                    <div className="text-sm text-muted-foreground tabular-nums print:text-[10px]">
                       {work.start}
                       {work.end != null
                         ? ` - ${typeof work.end === "object" ? t(work.end) : work.end}`
@@ -159,7 +159,7 @@ export default async function Page({
                     </div>
                   </div>
 
-                  <h4 className="font-mono text-sm font-medium leading-none text-foreground print:text-[10px]">
+                  <h4 className="font-mono text-sm leading-none font-medium text-foreground print:text-[10px]">
                     {t(work.title)}
                   </h4>
                 </CardHeader>
@@ -219,7 +219,7 @@ export default async function Page({
               <Card key={education.school}>
                 <CardHeader>
                   <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="font-semibold leading-none">
+                    <h3 className="leading-none font-semibold">
                       <a
                         className="hover:underline print:text-[11px]"
                         href={education.link}
@@ -229,7 +229,7 @@ export default async function Page({
                         {education.school}
                       </a>
                     </h3>
-                    <div className="text-sm tabular-nums text-muted-foreground print:text-[10px]">
+                    <div className="text-sm text-muted-foreground tabular-nums print:text-[10px]">
                       {education.start}
                       {education.end.length > 0 ? ` - ${education.end}` : ""}
                     </div>

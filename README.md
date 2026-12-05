@@ -7,7 +7,7 @@ Built with Next.js and shadcn/ui, deployed on Vercel.
 # Features
 
 - Setup only takes a few minutes [single config file](./src/data/resume-data.tsx)
-- Built using Next.js 16, React, Typescript, Shadcn/ui, TailwindCss
+- Built using Next.js 16, React 19, TypeScript, shadcn/ui, Tailwind CSS 4
 - English and German, each on its own prerendered URL (`/en`, `/de`)
 - Light and dark mode, with the choice remembered between visits
 - Print layout that fits a single A4 page, projects included
@@ -17,7 +17,7 @@ Built with Next.js and shadcn/ui, deployed on Vercel.
 
 # Getting Started Locally
 
-Requires Node 20.9 or newer (Next 16).
+Requires Node 20.9 or newer (Next 16); Node 24 LTS is what CI and the Docker image use.
 
 1. Clone this repository to your local machine:
 
