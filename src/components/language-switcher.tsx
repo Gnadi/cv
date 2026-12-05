@@ -20,7 +20,9 @@ export function LanguageSwitcher({ current }: { current: Language }) {
       <Link
         href={pathFor(other)}
         hrefLang={other}
-        aria-label={`Switch to ${LANGUAGE_LABELS[other]}`}
+        // The name starts with the visible text so voice-control users can
+        // say what they see ("click DE"), per WCAG 2.5.3 Label in Name.
+        aria-label={`${other.toUpperCase()}: Switch to ${LANGUAGE_LABELS[other]}`}
       >
         {other.toUpperCase()}
       </Link>

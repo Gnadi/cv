@@ -18,18 +18,32 @@ import { RESUME_DATA } from "@/data/resume-data";
 // component and React components cannot cross that boundary as props.
 const links = RESUME_DATA.contact.social;
 
+const COARSE_POINTER = "(pointer: coarse)";
+
+const subscribeNever = () => () => {};
+
+const subscribeCoarsePointer = (onChange: () => void) => {
+  const query = window.matchMedia(COARSE_POINTER);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export const CommandMenu = () => {
   const [open, setOpen] = React.useState(false);
-  const [isMac, setIsMac] = React.useState(false);
-  const [isTouch, setIsTouch] = React.useState(false);
-
-  // Resolved after mount — the server has no way to know the platform.
-  React.useEffect(() => {
-    setIsMac(/Mac|iPod|iPhone|iPad/.test(navigator.userAgent));
-    // A coarse primary pointer means a touchscreen without a mouse, i.e. a
-    // device that answers keyboard focus with an on-screen keyboard.
-    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
+  // Resolved on the client only — the server has no way to know the
+  // platform, so it renders the defaults and React re-renders after hydration.
+  const isMac = React.useSyncExternalStore(
+    subscribeNever,
+    () => /Mac|iPod|iPhone|iPad/.test(navigator.userAgent),
+    () => false,
+  );
+  // A coarse primary pointer means a touchscreen without a mouse, i.e. a
+  // device that answers keyboard focus with an on-screen keyboard.
+  const isTouch = React.useSyncExternalStore(
+    subscribeCoarsePointer,
+    () => window.matchMedia(COARSE_POINTER).matches,
+    () => false,
+  );
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -106,7 +120,6 @@ export const CommandMenu = () => {
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Actions">
             <CommandItem
-              aria-label="Print CV or save it as PDF"
               onSelect={() => {
                 setOpen(false);
                 printWhenClosed();

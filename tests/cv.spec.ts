@@ -200,7 +200,7 @@ test.describe("accessibility", () => {
     await page.goto("/");
     const unsafe = await page
       .locator('a[target="_blank"]')
-      .evaluateAll((els) =>
+      .evaluateAll((els: HTMLAnchorElement[]) =>
         els.filter((e) => !e.rel.includes("noopener")).map((e) => e.href),
       );
     expect(unsafe).toEqual([]);
