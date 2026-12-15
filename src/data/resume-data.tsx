@@ -258,7 +258,7 @@ export const RESUME_DATA = {
   projects: [
     {
       title: "Kaydo",
-      techStack: ["React", "Vite"],
+      techStack: ["React", "Vite", "Firebase"],
       description: {
         en: "Conceived, built and shipped a private social platform end to end — from product concept to a running service.",
         de: "Eine private Social-Media-Plattform, eigenständig konzipiert, entwickelt und veröffentlicht — von der Produktidee bis zum laufenden Dienst.",
