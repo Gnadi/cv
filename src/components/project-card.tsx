@@ -18,34 +18,27 @@ export function ProjectCard({ title, description, tags, link }: Props) {
   return (
     <Card className="flex flex-col overflow-hidden border border-muted p-3 print:p-2">
       <CardHeader>
-        <div className="space-y-1 print:space-y-0.5">
-          {/* On paper the URL sits beside the title: one line less per card
-              keeps the CV on a single A4 page. */}
-          <div className="print:flex print:items-baseline print:justify-between print:gap-1">
-            <CardTitle className="text-base print:text-[11px]">
-              {link ? (
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:underline"
-                >
-                  {title}{" "}
-                  <span
-                    aria-hidden="true"
-                    className="size-1 rounded-full bg-green-500 print:hidden"
-                  ></span>
-                </a>
-              ) : (
-                title
-              )}
-            </CardTitle>
-            <div className="hidden font-mono text-xs underline print:block print:text-[9px]">
-              {link
-                ?.replace("https://", "")
-                .replace("www.", "")
-                .replace("/", "")}
-            </div>
+        <div className="space-y-1">
+          <CardTitle className="text-base print:text-[11px]">
+            {link ? (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                {title}{" "}
+                <span
+                  aria-hidden="true"
+                  className="size-1 rounded-full bg-green-500 print:hidden"
+                ></span>
+              </a>
+            ) : (
+              title
+            )}
+          </CardTitle>
+          <div className="hidden font-mono text-xs underline print:block print:text-[9px]">
+            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
           </div>
           <CardDescription className="font-mono text-xs print:text-[9px] print:leading-tight">
             {description}

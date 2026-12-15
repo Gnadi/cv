@@ -292,17 +292,5 @@ export const RESUME_DATA = {
         href: "https://myfaos.app",
       },
     },
-    {
-      title: "Flexpoll",
-      techStack: ["React", "Vite"],
-      description: {
-        en: "Built and maintain a polling platform supporting several poll types, including location-based and live polls.",
-        de: "Abstimmungsplattform mit mehreren Umfragetypen, darunter standortbasierte und Live-Abstimmungen — entwickelt und betrieben.",
-      },
-      link: {
-        label: "flexpoll.app",
-        href: "https://flexpoll.app",
-      },
-    },
   ],
 } as const;
