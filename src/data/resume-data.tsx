@@ -257,6 +257,18 @@ export const RESUME_DATA = {
   // products that were conceived, built and shipped end to end.
   projects: [
     {
+      title: "Semmelpost",
+      techStack: ["React", "Vite", "Firebase"],
+      description: {
+        en: "Built and launched a free ordering platform for bakeries with home delivery — each bakery gets its own address, orders close the evening before.",
+        de: "Kostenlose Bestellplattform für Bäckereien mit Hauszustellung — eigene Adresse pro Bäckerei, Bestellschluss am Vorabend.",
+      },
+      link: {
+        label: "semmelpost.at",
+        href: "https://semmelpost.at",
+      },
+    },
+    {
       title: "Kaydo",
       techStack: ["React", "Vite"],
       description: {
