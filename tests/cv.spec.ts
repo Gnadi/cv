@@ -217,7 +217,7 @@ test.describe("print output", () => {
     ).toBeVisible();
     // Regression guard: the section used to be print:hidden, so the projects
     // were missing from the PDF that actually gets sent to people.
-    for (const project of ["myFAOS", "Kaydo", "Flexpoll"]) {
+    for (const project of ["Semmelpost", "myFAOS", "Kaydo"]) {
       await expect(page.getByText(project, { exact: true })).toBeVisible();
     }
     // The URL line only renders in print, and needs display, not visibility.

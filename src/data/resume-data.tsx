@@ -258,7 +258,7 @@ export const RESUME_DATA = {
   projects: [
     {
       title: "Kaydo",
-      techStack: ["React", "Vite"],
+      techStack: ["React", "Vite", "Firebase"],
       description: {
         en: "Conceived, built and shipped a private social platform end to end — from product concept to a running service.",
         de: "Eine private Social-Media-Plattform, eigenständig konzipiert, entwickelt und veröffentlicht — von der Produktidee bis zum laufenden Dienst.",
@@ -281,15 +281,15 @@ export const RESUME_DATA = {
       },
     },
     {
-      title: "Flexpoll",
-      techStack: ["React", "Vite"],
+      title: "Semmelpost",
+      techStack: ["React", "Vite", "Firebase"],
       description: {
-        en: "Built and maintain a polling platform supporting several poll types, including location-based and live polls.",
-        de: "Abstimmungsplattform mit mehreren Umfragetypen, darunter standortbasierte und Live-Abstimmungen — entwickelt und betrieben.",
+        en: "Built and launched a free ordering platform for bakeries with home delivery — each bakery gets its own address, orders close the evening before.",
+        de: "Kostenlose Bestellplattform für Bäckereien mit Hauszustellung — eigene Adresse pro Bäckerei, Bestellschluss am Vorabend.",
       },
       link: {
-        label: "flexpoll.app",
-        href: "https://flexpoll.app",
+        label: "semmelpost.at",
+        href: "https://semmelpost.at",
       },
     },
   ],
